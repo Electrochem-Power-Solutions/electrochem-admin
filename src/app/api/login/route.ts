@@ -1,5 +1,11 @@
 import { NextRequest,NextResponse } from "next/server"
 import jwt from 'jsonwebtoken'
+import { Redis } from "@upstash/redis";
+
+const redis = new Redis({
+    url: process.env.UPSTASH_REDIS_REST_URL!,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+  });
 export async function POST(req:NextRequest){
     try{
     const {email,password}=await req.json();
@@ -18,7 +24,7 @@ export async function POST(req:NextRequest){
         return NextResponse.json({message:"No Secret Key Provides"},{status:401})
     }
         const token = jwt.sign(payload,secret,{expiresIn:"7d"})
-
+        await redis.ping()
         return NextResponse.json({token},{status:200})
     }
     else {

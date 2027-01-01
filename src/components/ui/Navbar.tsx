@@ -35,7 +35,7 @@ function HeaderCartButton() {
       <Link href="/notifications">
         <BellDotIcon className="h-5 w-5" />
         {totalCount > 0 && (
-          <span className="absolute -top-1 -right-0 bg-green-500 text-black text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center border border-black">
+          <span className="absolute -top-1 right-0 bg-green-500 text-black text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center border border-black">
             {totalCount}
           </span>
         )}
@@ -151,6 +151,9 @@ export default function Navbar() {
           </Link>
           <Link href="/rag-chatbot" className={`${linkClass} hidden sm:block`}>
             Chat Bot
+          </Link>
+          <Link href="/email-analytics" className={`${linkClass} hidden sm:block`}>
+            AI Analytics
           </Link>
 
           <div className="h-6 w-px bg-white/20 mx-1 shrink-0 hidden md:block" />
